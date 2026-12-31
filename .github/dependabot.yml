@@ -13,9 +13,15 @@ updates:
     # Check for updates once a week / daily
     schedule:
       interval: "daily"
+    # Merged without a person: a bad new release gets a few days to be found out
+    cooldown:
+      default-days: 5
 
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "daily"
+    # Merged without a person: a bad new release gets a few days to be found out
+    cooldown:
+      default-days: 5
