@@ -78,6 +78,12 @@ jobs:
       # Only the commit that was built: a later push starts over
       - name: Merge
         run: |
-          gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_URL"
+          # Refused when another update gets merged at the same moment
+          merged=
+          for _ in 1 2 3 4 5; do
+            if gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_URL"; then merged=yes; break; fi
+            sleep 20
+          done
+          [ "$merged" ]
           # A merge made by a workflow starts no other one: the image has to be asked for
           gh workflow run docker-publish.yml --ref "${{ github.event.pull_request.base.ref }}"
