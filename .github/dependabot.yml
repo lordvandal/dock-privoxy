@@ -25,3 +25,8 @@ updates:
     # Merged without a person: a bad new release gets a few days to be found out
     cooldown:
       default-days: 5
+    # All in one pull request: a workflow may not merge a branch whose workflow
+    # files are behind, so of several open ones only the first would get in
+    groups:
+      actions:
+        patterns: ["*"]
